@@ -1,14 +1,1 @@
 node_modules/
-dist/
-.env
-*.zip
-*.mp4
-*.mov
-*.avi
-*.psd
-*.png
-*.jpg
-*.jpeg
-*.gif
-.vscode/
-.DS_Store
