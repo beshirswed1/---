@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بشير سويد | مطور واجهات</title>
+    <meta name="description" content="موقع بشير سويد الشخصي، مطور واجهات ومُنشئ محتوى مهتم بالتاريخ الإسلامي والبرمجة.">
+    <meta name="keywords" content="بشير سويد, مطور واجهات, Front-end, خير القرون, برمجة, تصميم مواقع">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        :root {
+            --primary-color: #4A2C26; /* بني داكن */
+            --secondary-color: #D3B15C; /* ذهبي */
+            --light-neutral: #F5F3EE; /* بيج فاتح */
+            --complementary-color: #8C6E4E; /* بني مكمل */
+            --text-color-dark: #FFFFFF; /* أبيض */
+            
+            --font-headings: serif 'Cairo', sans-serif;
+            --font-body: serif 'Tajawal', sans-serif;
+            
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        /* --- Base Styles & Reset --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--light-neutral);
+            color: var(--primary-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(74, 44, 38, 0.05) 1px, transparent 0);
+            background-size: 25px 25px;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--complementary-color);
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+        
+        /* --- Header --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(245, 243, 238, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .header.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(245, 243, 238, 0.95);
+        }
+
+        .logo {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .navbartow a {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 2.5rem;
+            position: relative;
+        }
+        
+        .navbartow a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 5px;
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .navbartow a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px; /* Header height */
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--complementary-color);
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            background: -webkit-linear-gradient(45deg, var(--secondary-color), var(--complementary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background-color: var(--primary-color);
+            color: var(--text-color-dark);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .btn-secondary {
+             background-color: var(--secondary-color);
+             border-color: var(--secondary-color);
+             color: var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+
+
+        /* --- About Section --- */
+        #about .container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-content {
+            flex: 1;
+        }
+        
+        .about-content h2 {
+            text-align: right;
+        }
+        
+         .about-content h2::after {
+            margin: 0.5rem 0 0;
+        }
+
+
+        /* --- Skills Section --- */
+        #skills {
+            background-color: #fff;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .skill-card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: var(--light-neutral);
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-card i {
+            font-size: 4rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* --- Projects Section --- */
+        .project-card {
+            background: var(--primary-color);
+            color: var(--text-color-dark);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .project-card h3 {
+            font-family: var(--font-headings);
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card p {
+            max-width: 700px;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            background-color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-neutral);
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item h3 {
+             font-size: 1.3rem;
+             color: var(--complementary-color);
+        }
+
+        .contact-item p, .contact-item a {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            word-wrap: break-word;
+        }
+        
+        .contact-item a:hover {
+             color: var(--secondary-color);
+        }
+        
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-color-dark);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            border-bottom: 1px solid var(--complementary-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-content h3 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-content p {
+            color: rgba(255,255,255,0.8);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+        
+        .social-links a {
+            color: var(--text-color-dark);
+            font-size: 1.8rem;
+            margin: 0 1rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* --- Animations on Scroll --- */
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 1s, opacity 0.8s;
+        }
+        
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .navbartow {
+                display: none; /* For simplicity. A burger menu would be needed for a full site. */
+            }
+            #about .container {
+                flex-direction: column;
+            }
+        }
+        /* nav */
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: transparent;
+    box-shadow: 0 10px 20px #00000080;
+    backdrop-filter: blur(10px);
+    z-index: 999;
+}
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem;
+    max-width: 1600px;
+}
+.navbar-logo {
+    display: flex;          /* يضمن احتواء الصورة بشكل صحيح */
+    align-items: center;    /* محاذاة عمودية للوسط */
+    text-decoration: none;  
+    cursor: pointer;
+    padding: 0;             /* إزالة أي padding سابق */
+}
+
+.navbar-logo img.logo-img {
+    height: 75px;           /* ارتفاع اللوغو */
+    width: auto;            /* يحافظ على نسبة العرض للارتفاع */
+    object-fit: contain;
+}
+
+.navbar-container .navbar-menu{
+    display: flex;
+    text-align: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+.navbar-container .navbar-menu li a {
+    text-decoration: none;
+    color:var(--secondary-color);
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 3px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: all 0.7s ease;
+    white-space: nowrap;
+}
+.navbar-container .navbar-menu li a:hover{
+    color: #162530;
+    background:var(--complementary-color);
+    border: 2px solid #fff;
+}
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin:  5px auto;
+    background: #ffffff;
+    transition: all 0.3 ease-in-out;
+        transition: all 0.5s ease-in-out; /* ✅ زمن أطول وسلاسة أكبر */
+
+    
+}
+
+
+/* responsive nav */
+@media (max-width: 880px) {
+    .navbar-logo{
+        z-index: 9999;
+    }
+    .navbar{
+backdrop-filter: none;
+    }
+    .navbar-container .navbar-menu{
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.7rem !important;
+        position: absolute;
+        height: 100vh;
+        width: 250px;
+        top: 0;
+        right: 0;
+        padding: 5rem 1.5rem;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+    }
+    .navbar-container .navbar-menu.active{
+        display: flex;
+    }
+    .navbar-toggle{
+        display: block;
+        z-index: 999;
+    }
+    .navbar-toggle.active .bar:nth-child(2){
+        opacity:0 ;
+    }
+        .navbar-toggle.active .bar:nth-child(1){
+            transform: translateY(8px) rotate(45deg);
+            -webkit-transform: translateY(8px) rotate(45deg);
+            -moz-transform: translateY(8px) rotate(45deg);
+            -ms-transform: translateY(8px) rotate(45deg);
+            -o-transform: translateY(8px) rotate(45deg);
+}
+    .navbar-toggle.active .bar:nth-child(3){
+            transform: translateY(-8px) rotate(-45deg);
+            -webkit-transform: translateY(-8px) rotate(-45deg);
+            -moz-transform: translateY(-8px) rotate(-45deg);
+            -ms-transform: translateY(-8px) rotate(-45deg);
+            -o-transform: translateY(-8px) rotate(-45deg);
+}
+
+}
+
+@media (max-width: 480px) {
+    .navbar-container{
+        padding: 0 1rem;
+    }
+.navbar-logo img.logo-img {
+        height: 35px;       /* يقلل الحجم على الموبايل */
+    }
+.navbar-logo{
+font-size: 1.2rem;
+
+}
+.navbar-container .navbar-menu li a{
+    font-size: 1.2rem;
+    padding: 3px 15px;
+}
+
+}
+
+/* responsive nav-finish */
+
+
+
+/* nav-finish */
+    </style>
+</head>
+<body>
+<!-- nav -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo"><img src="img/kaq.jpg" alt="logo" class="logo-img"></a>
+        <button class="navbar-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="./index.html">الصفحه الرئيسية</a></li>
+            <li><a href="./episodes/episodes.html">الحلقات</a></li>
+            <li><a href="./peapule.html">البطاقات التعريفيه</a></li>
+            <li><a href="./about.html">عنَّا</a></li>
+            
+        </ul>
+    </div>
+</nav>
+<!-- nav-finish -->
+    <!-- Header -->
+    <header class="header" style="margin-top: 96px;">
+        <a href="#" class="logo">بشير سويد<span>.</span></a>
+        <nav class="navbartow">
+            <a href="#hero">الاعلى</a>
+            <a href="#about">عنّي</a>
+            <a href="#skills">مهاراتي</a>
+            <a href="#projects">مشاريعي</a>
+            <a href="#contact">تواصل</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container hero-content reveal">
+                <h1>بشير سويد</h1>
+                <p class="subtitle">طالب علم ، مبرمج ، ومُهتم بالتاريخ والتقنية</p>
+                <a href="#about" class="btn">اكتشف المزيد عني</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-content reveal">
+                    <h2>من أنا</h2>
+                    <p>
+                        أنا بشير، رحلتي تجمع بين عالمين: فضول في التراث الإسلامي وحداثة التقنية. قبل عام، بدأت مسيرة علمية في برنامج "البناء المنهجي" دفعه الفتح 💚 ، حيث تعلمت أصول ديني ورتب حياتي وغيرها للافضل أشعل شغفي بالتاريخ الإسلامي.
+                    </p>
+                    <p>
+                        بالتوازي مع ذلك، انطلقت في تعلم البرمجة. لم تكن مجرد مهارة تقنية، بل وسيلة لترجمة شغفي إلى واقع ملموس. طبقت ما تعلمته في مشاريع متعددة، وصولًا إلى بناء هذا الموقع وتطوير مرجع رقمي متكامل لسلسلة «خير القرون» التي أثرت فيّ فكريًا وعلميًا.
+                    </p>
+                    <p>
+                        هدفي هو توظيف البرمجة لخدمة المعرفة، وتقديم محتوى منظم وموثوق بطريقة عصرية وآمنة تحترم خصوصية المستخدم.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2 class="reveal">مهاراتي التقنية</h2>
+                <div class="skills-grid">
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-html5'></i>
+                        <h3>HTML5</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-css3'></i>
+                        <h3>CSS3</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-javascript'></i>
+                        <h3>JavaScript</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-react'></i>
+                        <h3>React</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-python'></i>
+                        <h3>Python</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-flask'></i>
+                        <h3>Flask</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-tailwind-css'></i>
+                        <h3>Tailwind Css</h3>
+                    </div>
+                    <div class="skill-card reveal">
+                        <i class='bx bxl-bootstrap'></i>
+                        <h3>Bootstrap</h3>
+                    </div>
+                     <div class="skill-card reveal">
+                        <i class='bx bxl-git'></i>
+                        <h3>Git & GitHub</h3>
+                    </div>
+                     <div class="skill-card reveal">
+                        <i class='bx bxs-paint'></i>
+                        <h3>UI/UX Design</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container reveal">
+                 <div class="project-card">
+                     <h3>مرجع سلسلة «خير القرون»</h3>
+                     <p>
+                         مشروع شغفي الأساسي الذي يجمع بين حبي للتاريخ والبرمجة. هو مرجع رقمي متكامل يخدم متابعي السلسلة، حيث يوفر لكل حلقة ملخصًا دقيقًا، اقتباسات ملهمة، اختبارات تقييمية، ومواد إثرائية. الموقع مصمم كواجهة أمامية فقط لضمان أقصى درجات الأمان والخصوصية للمستخدمين.
+                          والشكر الخاص الى المصممين والمُلخِّصين ومستخرجي الاقتباسات وكُتّاب الأسئلة ومنتجي الفيديو.
+الشكر الأكبر والفضل للشيخ أحمد بن يوسف السيد على إلقائه وجهده في توثيق المصادر
+                     </p>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="reveal">تواصل معي</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem;" class="reveal">
+                    هل لديك اقتراح، فرصة للتعاون، أو مجرد رغبة في الحديث؟ يسعدني أن أسمع منك.
+                </p>
+                <div class="contact-grid">
+                    <div class="contact-item reveal">
+                        <i class='bx bxs-envelope'></i>
+                        <h3>البريد الإلكتروني</h3>
+                        <a href="mailto:bes10hir@gmail.com">bes10hir@gmail.com</a>
+                    </div>
+                     <div class="contact-item reveal">
+                        <i class='bx bxs-phone-call'></i>
+                        <h3>رقم الهاتف</h3>
+                        <p dir="ltr">+90 537 790 62 30</p>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class='bx bxl-github'></i>
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/beshirswed1" target="_blank" rel="noopener noreferrer">beshir-swed</a>
+                    </div>
+                    <div class="contact-item reveal">
+                        <i class='bx bxl-linkedin-square'></i>
+                        <h3>LinkedIn</h3>
+                        <a href="https://www.linkedin.com/in/beshir-swed-781b86365/" target="_blank" rel="noopener noreferrer">بشير سويد</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3>بشير سويد</h3>
+                <p>مطور واجهات يطمح لبناء جسور بين المعرفة الأصيلة والتقنية الحديثة.</p>
+                <div class="social-links">
+                     <a href="https://github.com/beshirswed1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                     <a href="https://www.linkedin.com/in/beshir-swed-781b86365/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+                     <a href="mailto:bes10hir@gmail.com" aria-label="Email"><i class='bx bxs-envelope'></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 | صُنع بكل شغف بواسطة بشير سويد.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const navbarToggle = document.querySelector('.navbar-toggle');
+const navbarMenu = document.querySelector('.navbar-menu');
+
+
+navbarToggle.addEventListener('click',() => {
+    navbarToggle.classList.toggle('active');
+    navbarMenu.classList.toggle('active');
+
+
+});
+        // --- Animate on Scroll ---
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            for (let i = 0; i < revealElements.length; i++) {
+                const elementTop = revealElements[i].getBoundingClientRect().top;
+                const elementVisible = 150; // Distance from bottom of viewport to trigger animation
+
+                if (elementTop < windowHeight - elementVisible) {
+                    revealElements[i].classList.add('active');
+                } else {
+                    // Optional: remove class to re-animate on scroll up
+                    // revealElements[i].classList.remove('active'); 
+                }
+            }
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check in case elements are already in view on load
+        revealOnScroll();
+
+        // --- Header Scroll Effect ---
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

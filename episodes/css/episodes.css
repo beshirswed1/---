@@ -1,0 +1,496 @@
+/* =========================================
+   Theme Variables
+========================================= */
+:root {
+  --bg: #cbc7c2;
+  --card: #FFFFFF;
+  --accent: #D4C9A8;
+  --text: #26211C;
+  --shadow-light: rgba(0, 0, 0, 0.06);
+  --shadow-heavy: rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   General Reset & Fonts
+========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Noto Kufi Arabic', serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 16px;
+}
+
+/* =========================================
+   Header Section
+========================================= */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+header h1 {
+  font-size: 2.2rem;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+header p {
+  font-size: 1.1rem;
+  color: #5C5148;
+}
+.card-id{
+  color: var(--card);
+  margin-right: auto;
+}
+
+/* =========================================
+   Episodes Grid / Cards
+========================================= */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ======= الكارت ======= */
+.card {
+  display: flex;
+  align-items: center;
+  background-color: var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--shadow-light);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.8s ease;
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.5);
+  transform-origin: center top;
+}
+.card.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px var(--shadow-heavy);
+}
+
+/* Card Image */
+.card-img {
+  width: 240px;
+  height: 140px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Card Body */
+.card-body {
+  padding: 16px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Title, ID, Desc */
+.card-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.card-title:hover {
+  text-shadow: 0 0 10px rgba(255,215,0,0.6);
+}
+.card-id {
+  font-size: 0.9rem;
+  color: #5C5148;
+  margin-bottom: 8px;
+}
+.card-desc {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* Button Style */
+.btn {
+  font-size: large;
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color:#5C5148;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn:hover {
+  background-color:#e0d8c5;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   Responsive Cards
+========================================= */
+/* ======== موبايل 768px ======== */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+    align-items: center; /* جعل المحتوى بالمنتصف */
+  }
+  .card-img {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px 12px 0 0;
+  }
+  .card-body {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .card-title {
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .card-id {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    font-size: 0.9rem;
+    color: #5C5148;
+  }
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ======== موبايل 480px ======== */
+@media (max-width: 480px) {
+  .card-img {
+    height: 160px;
+  }
+  .card-title {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .card-id {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    font-size: 0.85rem;
+  }
+  .btn {
+    width: 100%;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ======== موبايل 360px ======== */
+@media (max-width: 360px) {
+  .card-title {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .card-id {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    font-size: 0.8rem;
+  }
+  .btn {
+    width: 100%;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+
+/* =========================================
+   Gallery Section (Images + PDF)
+========================================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  padding: 12px 0;
+}
+.gallery-item {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--shadow-heavy);
+}
+.gallery-item:active {
+  transform: scale(0.97);
+}
+/* Images inside Gallery */
+.gallery-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+.gallery-img:hover {
+  transform: scale(1.03);
+}
+
+/* =========================================
+   PDF Card Styling
+========================================= */
+.pdf-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f7f3ee);
+  border: 1px solid #e0d8c5;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.pdf-card:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #fff3d6, #f7f3ee);
+  box-shadow: 0 6px 16px var(--shadow-light);
+}
+.pdf-icon {
+  margin-bottom: 8px;
+}
+.pdf-icon img {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.4s ease;
+}
+.pdf-card:hover .pdf-icon img {
+  transform: rotate(20deg);
+}
+.pdf-card span {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Gallery + PDF Responsive */
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .gallery-img {
+    height: 120px;
+  }
+  .pdf-card {
+    padding: 15px 8px;
+  }
+  .pdf-card span {
+    font-size: 0.85rem;
+  }
+  .pdf-icon img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ======= صندوق المشاركات ======= */
+.share-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.share-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px var(--shadow-heavy);
+}
+.share-author {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.share-text {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.4;
+}
+/* nav */
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: transparent;
+    box-shadow: 0 10px 20px #00000080;
+    backdrop-filter: blur(10px);
+    z-index: 999;
+}
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem;
+    max-width: 1600px;
+}
+.navbar-logo {
+    display: flex;          /* يضمن احتواء الصورة بشكل صحيح */
+    align-items: center;    /* محاذاة عمودية للوسط */
+    text-decoration: none;  
+    cursor: pointer;
+    padding: 0;             /* إزالة أي padding سابق */
+}
+
+.navbar-logo img.logo-img {
+    height: 75px;           /* ارتفاع اللوغو */
+    width: auto;            /* يحافظ على نسبة العرض للارتفاع */
+    object-fit: contain;
+}
+
+.navbar-container .navbar-menu{
+    display: flex;
+    text-align: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+.navbar-container .navbar-menu li a {
+    text-decoration: none;
+    color: #D3B15C;
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 3px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: all 0.7s ease;
+    white-space: nowrap;
+}
+.navbar-container .navbar-menu li a:hover{
+    color: #162530;
+    background: rgba(188, 212, 229, 0.8);
+    border: 2px solid #fff;
+}
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin:  5px auto;
+    background: #fff;
+    transition: all 0.3 ease-in-out;
+        transition: all 0.5s ease-in-out; /* ✅ زمن أطول وسلاسة أكبر */
+
+    
+}
+
+
+/* responsive nav */
+@media (max-width: 880px) {
+    .navbar-logo{
+        z-index: 9999;
+    }
+    .navbar{
+backdrop-filter: none;
+    }
+    .navbar-container .navbar-menu{
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.7rem !important;
+        position: absolute;
+        height: 100vh;
+        width: 250px;
+        top: 0;
+        right: 0;
+        padding: 5rem 1.5rem;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+    }
+    .navbar-container .navbar-menu.active{
+        display: flex;
+    }
+    .navbar-toggle{
+        display: block;
+        z-index: 999;
+    }
+    .navbar-toggle.active .bar:nth-child(2){
+        opacity:0 ;
+    }
+        .navbar-toggle.active .bar:nth-child(1){
+            transform: translateY(8px) rotate(45deg);
+            -webkit-transform: translateY(8px) rotate(45deg);
+            -moz-transform: translateY(8px) rotate(45deg);
+            -ms-transform: translateY(8px) rotate(45deg);
+            -o-transform: translateY(8px) rotate(45deg);
+}
+    .navbar-toggle.active .bar:nth-child(3){
+            transform: translateY(-8px) rotate(-45deg);
+            -webkit-transform: translateY(-8px) rotate(-45deg);
+            -moz-transform: translateY(-8px) rotate(-45deg);
+            -ms-transform: translateY(-8px) rotate(-45deg);
+            -o-transform: translateY(-8px) rotate(-45deg);
+}
+
+}
+
+@media (max-width: 480px) {
+    .navbar-container{
+        padding: 0 1rem;
+    }
+.navbar-logo img.logo-img {
+        height: 35px;       /* يقلل الحجم على الموبايل */
+    }
+.navbar-logo{
+font-size: 1.2rem;
+
+}
+.navbar-container .navbar-menu li a{
+    font-size: 1.2rem;
+    padding: 3px 15px;
+}
+
+}
+
+/* responsive nav-finish */
+
+
+
+/* nav-finish */

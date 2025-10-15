@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خير القرون</title>
+
+    <!-- 🌟 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 🌟 Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 🌟 Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- 🌟 AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <!-- 🌟 مكتبات الأيقونات -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <!-- 🌟 خطوط عربية/لاتينية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 🌟 ملف CSS خاص -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- nav -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo"><img src="img/kaq.jpg" alt="logo" class="logo-img"></a>
+        <button class="navbar-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="./index.html">الصفحه الرئيسية</a></li>
+            <li><a href="./episodes/episodes.html">الحلقات</a></li>
+            <li><a href="./peapule.html">البطاقات التعريفيه</a></li>
+            <li><a href="./about.html">عنَّا</a></li>
+            
+        </ul>
+    </div>
+</nav>
+<!-- nav-finish -->
+<div class="container">
+    <!-- Content here -->
+
+<!-- hero -->
+<header class="flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-16 p-6">
+        <!-- Left Side: YouTube Video -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center">
+            <div class="video-container shadow-lg">
+                <iframe src="https://www.youtube-nocookie.com/embed/PCNBnEHAPXE?si=j9Lm5uvfLDznGosN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Right Side: Music Player, Image, Text -->
+        <div class="w-full lg:w-1/2 flex flex-col items-center md:items-end text-right gap-8 mt-8 lg:mt-0">
+            <!-- Music Player -->
+            <div class="main-music-card">
+                <div class="track-info">
+                    <div class="album-art"><img src="./img/kaq.jpg" alt="kaq"></div>
+                    <div class="track-details">
+                        <p class="track-title">انشودة البرنامج</p>
+                        <p class="artist-name">خير القرون</p>
+                    </div>
+                    <div class="volume-bars">
+                        <span class="bar" style="--delay: 0s"></span>
+                        <span class="bar" style="--delay: 0.2s"></span>
+                        <span class="bar" style="--delay: 0.4s"></span>
+                        <span class="bar" style="--delay: 0.6s"></span>
+                        <span class="bar" style="--delay: 0.8s"></span>
+                    </div>
+                </div>
+                <div class="playback-controls">
+                    <div class="time-info">
+                        <span class="current-time">0:00</span>
+                        <span class="total-time">0:00</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                        <div class="progress-handle"></div>
+                    </div>
+                    <div class="button-row">
+                        <button class="control-button" id="rewind-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-skip-back">
+                                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                                <line x1="5" y1="19" x2="5" y2="5"></line>
+                            </svg>
+                        </button>
+                        <button class="control-button play-pause-button" id="play-pause-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-play">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-pause">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                        </button>
+                        <button class="control-button" id="forward-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-skip-forward">
+                                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                                <line x1="19" y1="5" x2="19" y2="19"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image of a book and an old ink pen -->
+            <img src="./img/headar.jpg" alt="صورة توضيحية لخير القرون" class="w-full max-w-sm rounded-lg shadow-lg">
+
+            <!-- Hadith Text -->
+            <p class="text-xl md:text-2xl font-semibold text-[#D4C9A8] mt-4">قال النبي ﷺ: "خيركم قرني، ثم الذين يلونهم، ثم الذين يلونهم."</p>
+
+            <!-- Introduction Text -->
+            <div class="intro-container mt-4 text-center md:text-right">
+                <h2 class="text-lg md:text-xl font-bold mb-2">مقدمة البرنامج</h2>
+                <p class="text-sm md:text-base leading-relaxed">هذه السلسله  تقدم دراسة علمية منهجية تربوية لتاريخ القرون الثلاثة المفضلة: الصحابة، التابعون، أتباع التابعين، منذ وفاة النبي ﷺ إلى نهاية جيل أتباع التابعين (220 هـ). تهدف السلسلة إلى إبراز آثار التربية النبوية، وصياغة رؤية شمولية لهدي السلف، وتقديم رواية صحيحة موثقة للتاريخ الإسلامي، مع الرد على الشبهات المثارة حول الصحابة وأهل البيت، وبيان نشأة العلوم والفرق الإسلامية، واستخراج السنن الإلهية والدروس التربوية التي تنفع واقع الأمة.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hidden Audio Player -->
+    <audio id="audioPlayer" class="hidden">
+        <!-- تم إضافة رابط لمقطع صوتي تجريبي لجعل المشغل يعمل. -->
+        <!-- يمكنك تغيير هذا الرابط بمسار المقطع الصوتي الذي تريده. -->
+        <source src="./nasheed.mp3" type="audio/mpeg">
+    </audio>
+<!-- hero-finsh -->
+
+<!-- inf-card -->
+<div class="card-container">
+        <!-- Card 1: النطاق الزمني -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">1 النطاق الزمني</p>
+                <p>السلسلة تتناول ثلاثة أجيال (قرون):</p>
+                <p>الصحابة (قرن النبي ﷺ).</p>
+                <p>التابعون (أصحاب الصحابة).</p>
+                <p>أتباع التابعين (أصحاب التابعين).</p>
+                <p>المقصود بالقرن: الجيل وليس مئة عام. النهاية كانت سنة 220 هـ تقريبًا.</p>
+            </div>
+        </div>
+
+        <!-- Card 2: أهداف السلسلة -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">2 أهداف السلسلة</p>
+                <ul class="list-none p-0 text-sm space-y-2">
+                    <li>رؤية آثار التربية النبوية وامتدادها.</li>
+                    <li>صياغة رؤية شمولية لهدي السلف.</li>
+                    <li>بيان الرؤية الإصلاحية للأجيال.</li>
+                    <li>تقديم رواية صحيحة وموثقة للتاريخ الإسلامي.</li>
+                    <li>دحض الأصول المنهجية للمذهب الشيعي.</li>
+                    <li>إبراز مكانة الصحابة وآل البيت.</li>
+                    <li>بيان نشأة العلوم الإسلامية.</li>
+                    <li>بيان نشأة الطوائف والفرق الإسلامية.</li>
+                    <li>الوقوف عند السنن الإلهية في النصر والهزيمة.</li>
+                    <li>تأمل شامل للتاريخ (أحداث + أعلام + علوم + دعوة).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 3: طريقة العرض -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">3 طريقة العرض</p>
+                <ul class="list-none p-0 text-sm space-y-2">
+                    <li>بالترتيب الزمني حسب السنوات:</li>
+                    <li>بدءًا من السنة 11 هـ (وفاة النبي ﷺ).</li>
+                    <li>ذكر من عاش ومن توفي وأبرز الأحداث.</li>
+                    <li>استخراج الدروس التربوية.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 4: الأطر -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">4 الأطر</p>
+                <ul class="list-none p-0 text-sm space-y-2">
+                    <li>الإطار الإصلاحي والمنهجي.</li>
+                    <li>إطار الرد على الشبهات.</li>
+                    <li>الإطار التربوي والتزكوي.</li>
+                    <li>الإطار العلمي.</li>
+                    <li>الإطار التاريخي.</li>
+                    <li>إطار مرجعية الوحي.</li>
+                    <li>الإطار التصحيحي.</li>
+                    <li>إطار الشخصيات والأعلام.</li>
+                    <li>إطار نشأة الطوائف.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 5: المراجع -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">5 المراجع</p>
+                <ul class="list-none p-0 text-sm space-y-2">
+                    <li>مراجع ثابتة:</li>
+                    <li>البداية والنهاية – ابن كثير.</li>
+                    <li>تاريخ الطبري.</li>
+                    <li>سير أعلام النبلاء – الذهبي.</li>
+                    <li>الإصابة – ابن حجر.</li>
+                    <li>مراجع مرحلية: بحسب الحدث والمرحلة.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Card 6: الأحاديث المؤسسة -->
+        <div class="card">
+            <div class="card-content">
+                <p class="heading">6 الأحاديث المؤسسة</p>
+                <ul class="list-none p-0 text-sm space-y-2">
+                    <li>خير الناس قرني... (البخاري ومسلم).</li>
+                    <li>أفيكم من رأى أصحاب النبي ﷺ... (البخاري).</li>
+                    <li>وأنا أمنة لأصحابي... (مسلم).</li>
+                    <li>عليكم بسنتي وسنة الخلفاء الراشدين.</li>
+                    <li>خلافة النبوة ثلاثون سنة.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+<!-- inf-card-finish  -->
+<!-- abaut -->
+<section class="py-16 bg-primary-bg">
+        <div class="max-w-6xl mx-auto text-center px-4">
+            <h1 class="text-4xl font-extrabold mb-12 font-cairo text-primary-text drop-shadow-lg">
+                ماذا يقدم هذا الموقع
+            </h1>
+            <div class="services grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- البوكس 1 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-list-ul text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">فهرسة السلسلة</h3>
+                </div>
+
+                <!-- البوكس 2 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-microphone text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">تفريغ صوتي</h3>
+                </div>
+
+                <!-- البوكس 3 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-brain text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">خرائط ذهنية</h3>
+                </div>
+
+                <!-- البوكس 4 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-book-content text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">كرّاسات متابعة</h3>
+                </div>
+
+                <!-- البوكس 5 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-image text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">اقتباسات مُصممة</h3>
+                </div>
+
+                <!-- البوكس 6 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-play-circle text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">اقتباسات مرئية</h3>
+                </div>
+
+                <!-- البوكس 7 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-file text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">ملخصات للسلسلة</h3>
+                </div>
+
+                <!-- البوكس 8 -->
+                <div class="service-item p-6 rounded-2xl shadow-xl bg-primary-bg hover:scale-105 transition transform hover:shadow-2xl">
+                    <i class='bx bx-help-circle text-5xl mb-3 text-primary-text drop-shadow'></i>
+                    <h3 class="text-xl font-bold text-primary-text font-cairo">أسئلة واختبارات</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+<!-- abaut-finish -->
+
+
+
+<!-- to button -->
+<div class="button-all">
+    <a href="./episodes/episodes.html"><!-- From Uiverse.io by satyamchaudharydev --> 
+<button class="button">
+  انتقل الى الحلقات
+  <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+    <path
+      fill-rule="evenodd"
+      d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
+      clip-rule="evenodd"
+    ></path>
+  </svg>
+</button>
+</a></div>
+<!-- to button-finish -->
+
+
+
+<!-- footer -->
+    <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- IDENTITY ROW -->
+      <div class="footer-hero reveal">
+        <div class="brand"><img src="img/kaq.jpg" alt="خير القرون"></div>
+        <div>
+          <h4>سلسلة خير القرون</h4>
+          <p>مشروع علمي تربوي لإحياء هدي السلف وتقديم رواية صحيحة للتاريخ الإسلامي.</p>
+        </div>
+        <div class="hero-decor">
+          <div class="ornament"></div>
+          <div class="arabesque" title="الهوية - زخرفة"> 
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 6.5L21 9l-5 4 1.5 7L12 17l-5.5 3L8 13 3 9l6.5-.5L12 2z" fill="rgba(38,33,28,0.08)"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID: LINKS / SERVICES / SUBSCRIBE / SOCIAL -->
+  <div class="footer-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+
+    <!-- الأقسام -->
+    <div class="footer-col reveal space-y-4">
+      <h5 class="text-xl font-semibold text-[#b3884d] border-b border-[#b3884d] pb-2 w-fit">
+        الأقسام
+      </h5>
+      <div class="footer-list flex flex-col gap-2 text-[#e9dfcf]/80">
+        <a class="hover:text-[#b3884d] transition-all duration-300">الرئيسية</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300">عن السلسلة</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300">الحلقات</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300">البطاقات التعريفية</a>
+      </div>
+    </div>
+
+    <!-- المحتوى والخدمات -->
+    <div class="footer-col reveal text-right space-y-4">
+      <h5 class="text-xl font-semibold text-[#b3884d] border-b border-[#b3884d] pb-2 w-fit ml-auto">
+        المحتوى والخدمات
+      </h5>
+      <div class="footer-list flex flex-col gap-2 text-[#e9dfcf]/80">
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">مقاطع للحلقات_</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">خرائط ذهنية_</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">كرّاسات متابعة_</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">اقتباسات مصممة_</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">ملخصات السلسلة_</a>
+        <a class="hover:text-[#b3884d] transition-all duration-300 cursor-help">أسئلة واختبارات_</a>
+      </div>
+    </div>
+        <div class="hover:text-[#b3884d] footer-col reveal">
+          <h5>خدمات للسلسه</h5>
+          <div class="hover:text-[#b3884d] socials">
+            <a href="https://youtube.com/playlist?list=PLZmiPrHYOIsRkZaCb5SVAxuUcngQ2v3t3&si=U8ghuhuQDRDu2xVy" aria-label="يوتيوب" title="قناة اليوتيوب"><i class='hover:text-[#b3884d] bx bxl-youtube'></i></a>
+            <a href="https://t.me/mawrid0" aria-label="تليجرام" title="قناة التليجرام"><i class='hover:text-[#b3884d] bx bxl-telegram'></i></a>
+            <a href="https://web.telegram.org/k/#@khair_al_qurun_mawad_bot" aria-label="2-تليجرام" title="قناة التليجرام"><i class='hover:text-[#b3884d] bx bxl-telegram'>2</i></a>
+          </div>
+
+        </div>
+
+
+      </div>
+
+      <!-- BOTTOM -->
+      <div class="footer-bottom reveal">
+        <div class="small">© جميع الحقوق محفوظة 2025 - سلسلة خير القرون</div>
+        <div class="footer-links">
+        
+          <a href="./about.html" style="margin:auto;">عنَّا </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+<!-- footer-finish -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ✅ المكتبات JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <!-- ملف JS خاص -->
+    <script src="script.js"></script>
+</body>
+</html>

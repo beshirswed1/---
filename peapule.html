@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>خير القرون — هيدر شعري ومعرض صور</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* ========== متغيرات ثيم (محدثة لتحسين الفخامة) ========== */
+  :root{
+    --bg-1: #fbf9f5; /* ورقي فاتح جداً */
+    --bg-2: #e9dfcf; /* ظل أغمق قليلاً */
+    --accent-gold: #b3884d; /* ذهبي أعمق وأكثر ثراءً */
+    --accent-gold-rgb: 179, 136, 77; /* نسخة RGB للذهبي */
+    --text: #3c2f21; /* بني داكن فخم */
+    --card: rgba(255,255,255,0.85); /* بطاقة شفافة أكثر بياضاً */
+    --glass: rgba(255,255,255,0.65);
+    --shadow: 0 10px 40px rgba(0,0,0,0.12); /* ظل أقوى لمزيد من العمق */
+    --max-width: 1200px;
+  }
+
+  /* ========== Reset بسيط + خلفية ورقية ========== */
+  *{box-sizing:border-box}
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:"Amiri", serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    /* خلفية متدرجة مع texture لورق البردي */
+    background:linear-gradient(180deg,var(--bg-1) 0%,var(--bg-2) 100%);
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23cdc8bb' fill-opacity='0.1'%3E%3Cpath d='M36 34L30 30.5V18.5l6-3.5zm-6-3.5l-6-3.5v-12l6 3.5zm-6-3.5v-12l-6-3.5V18.5zm0 24l-6 3.5v12l6-3.5zm6 3.5l6 3.5v12l-6-3.5zm6-3.5v-12l6-3.5v12z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    padding-bottom: 50px; /* مساحة في الأسفل للمعرض */
+  }
+  a{color:inherit}
+
+  /* ========== الحاوية الرئيسية (Glassmorphism معزز) ========== */
+  .hero {
+    max-width: var(--max-width);
+    margin: 40px auto; /* زيادة الهامش */
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden; /* إخفاء الزخارف الخارجية */
+    background: var(--glass);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); /* قوة زجاجية أكبر */
+    border: 1px solid rgba(255,255,255,0.4); /* حد خفيف */
+  }
+
+  /* زخارف خفيفة في الزوايا */
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    width:120px;height:120px;
+    opacity:0.1;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><g fill="%23c6a65e" fill-opacity="0.9"><path d="M12 12 h96 v96 h-96 z" /></g></svg>');
+    pointer-events:none;
+  }
+  .hero::before{right: -20px; top:-18px; transform: rotate(12deg)}
+  .hero::after{left: -18px; bottom:-18px; transform: rotate(-8deg)}
+
+  /* عنوان فرعي */
+  .subtitle { margin-bottom: 24px; display:flex; align-items:center; gap:12px; justify-content:flex-end; }
+  .subtitle .title-tag {
+    font-size:1rem;
+    color:var(--text);
+    font-weight:600;
+    border-right:4px solid var(--accent-gold);
+    padding-right:12px;
+  }
+  .subtitle p { margin:0;font-size:0.9rem;color:#5b5046;opacity:.95}
+
+  /* ========== شبكة الأبيات ========== */
+  .poem-grid {
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px; /* زيادة الفراغ بين البطاقات */
+    align-items:stretch;
+  }
+
+  /* صف خاص للبيت الخامس (كامل العرض) */
+  .full-row { grid-column: 1 / -1; }
+
+  /* بطاقة البيت (تأثير انعم) */
+  .couplet {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 22px 26px; /* زيادة التباعد الداخلي */
+    position:relative;
+    overflow:hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* ظل أنعم */
+    transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:flex-end;
+    transform-origin: center bottom;
+    opacity:0;
+    transform: translateY(36px) scale(.995);
+  }
+
+  .couplet:hover{
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+  }
+
+  /* النص (البيت الواحد) - تحسين خط الجمالي */
+  .line {
+    font-size: clamp(20px, 2.8vw, 30px);
+    line-height: 1.8; 
+    text-align: right; 
+    direction: rtl;
+    white-space: normal;
+    font-weight: 100;
+    background: linear-gradient(90deg, var(--text) 0%, var(--text) 45%, var(--accent-gold) 55%, var(--text) 65%, var(--text) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-position 1.2s ease;
+  }
+
+  .couplet:hover .line { background-position: 100% 0; }
+
+  /* شريط ذهبي عمودي على اليمين (تفاعل معزز) */
+  .gold-bar {
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent-gold), rgba(246,216,120,0.95));
+    border-radius: 3px;
+    height: 90%; 
+    margin-left: 15px;
+    transition: transform .35s ease, box-shadow .35s ease;
+    will-change: transform;
+  }
+
+  .couplet:hover .gold-bar {
+    transform: scaleY(1.1); 
+    box-shadow: 0 0 15px rgba(179, 136, 77, 0.7); 
+  }
+
+  /* أنيميشن الدخول للأبيات */
+  .couplet.is-visible{ animation: fadeRise .9s cubic-bezier(.2,.9,.3,1) both; }
+  @keyframes fadeRise {
+    from{ opacity:0; transform: translateY(36px) scale(.995)}
+    to{ opacity:1; transform: translateY(0) scale(1)}
+  }
+
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(199,155,42,0.9), transparent);
+    margin: 18px 0;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(199,155,42,0.06);
+  }
+  .signature, .note { text-align: center; color:#6a5a45; font-size:0.92rem; opacity:.9; }
+
+    /* =================================== */
+  /* ========== قسم معرض الصور الجديد ========== */
+    /* =================================== */
+
+    .image-gallery-section {
+      max-width: var(--max-width);
+      margin: 40px auto 0;
+      padding: 30px;
+      border-radius: 20px;
+      background: var(--card); 
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .gallery-title-wrapper {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .gallery-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent-gold);
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .gallery-subtitle {
+      text-align: center;
+      color: #6a5a45;
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* شبكة الصور المتجاوبة (Responsive Grid) */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 عمود على الشاشات الصغيرة */
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .image-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 أعمدة على التابلت */
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .image-grid {
+        grid-template-columns: repeat(5, 1fr); /* 5 أعمدة على الشاشات الكبيرة */
+      }
+    }
+
+    /* تنسيق الصورة نفسها والبطاقة الحاوية (محسّن) */
+    .image-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+      background-color: var(--bg-1);
+      /* تأثير الدخول عند التمرير */
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    
+    .image-card.is-visible {
+        animation: galleryCardFadeIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes galleryCardFadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    .image-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 20px 40px rgba(40, 28, 15, 0.25);
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      aspect-ratio: 1 / 1; /* صور مربعة الشكل للحفاظ على تناسق الشبكة */
+      object-fit: cover; /* يضمن ملء الصورة للمربع مع قص الأجزاء الزائدة */
+      transition: transform 0.4s ease;
+    }
+    
+    .image-card:hover img {
+        transform: scale(1.1);
+    }
+    
+    /* تسمية الصورة بالأسفل */
+    .image-label {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: linear-gradient(to top, rgba(var(--accent-gold-rgb), 0.95), transparent);
+      color: white;
+      padding: 12px 8px 6px;
+      font-size: 0.85rem;
+      text-align: center;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .image-card:hover .image-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  /* =================================== */
+  /* ========== نافذة عرض الصور (Lightbox) ========== */
+  /* =================================== */
+  .lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(41, 31, 20, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+
+  .lightbox-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+
+  .lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 85vh;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lightbox-overlay.is-open .lightbox-content {
+      transform: scale(1) translateY(0);
+  }
+
+  .lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.7);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 40px;
+    height: 40px;
+    background: var(--accent-gold);
+    color: white;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+
+  .lightbox-close:hover {
+      transform: scale(1.1) rotate(90deg);
+      background-color: #c89a5f;
+  }
+
+
+  /* ========== Responsive tweaks ========== */
+  @media (max-width: 780px){
+    .hero{padding:24px; margin: 24px auto;}
+    .poem-grid{gap:20px}
+    .image-gallery-section{padding:24px;}
+  }
+  @media (max-width: 480px){
+    .poem-grid{
+      grid-template-columns: 1fr; 
+      gap: 16px;
+    }
+    .couplet{ padding: 18px; justify-content:flex-end; }
+    .line{ font-size: 18px; text-align: right; line-height: 1.7; }
+    .image-grid { gap: 10px; }
+  }
+
+  /* احترام reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .couplet, .couplet::before, .couplet .line, .image-card, .lightbox-overlay, .lightbox-content, .lightbox-close { 
+        transition:none !important; 
+        animation:none !important; 
+        transform:none !important; 
+    }
+    .couplet, .image-card { opacity:1 !important }
+  }
+/* nav */
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: transparent;
+    box-shadow: 0 10px 20px #00000080;
+    backdrop-filter: blur(10px);
+    z-index: 999;
+}
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 2rem;
+    max-width: 1600px;
+}
+.navbar-logo {
+    display: flex;          /* يضمن احتواء الصورة بشكل صحيح */
+    align-items: center;    /* محاذاة عمودية للوسط */
+    text-decoration: none;  
+    cursor: pointer;
+    padding: 0;             /* إزالة أي padding سابق */
+}
+
+.navbar-logo img.logo-img {
+    height: 75px;           /* ارتفاع اللوغو */
+    width: auto;            /* يحافظ على نسبة العرض للارتفاع */
+    object-fit: contain;
+}
+
+.navbar-container .navbar-menu{
+    display: flex;
+    text-align: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+.navbar-container .navbar-menu li a {
+    text-decoration: none;
+    color:var(--accent-gold);
+    font-size: 1.3rem;
+    font-weight: 500;
+    padding: 3px 20px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: all 0.7s ease;
+    white-space: nowrap;
+}
+.navbar-container .navbar-menu li a:hover{
+    color: #27628b;
+    background: var(--text);
+    border: 2px solid var(--bg-2);
+}
+.navbar-toggle {
+    display: none;
+    background: transparent;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin:  5px auto;
+    background: #fff;
+    transition: all 0.3 ease-in-out;
+        transition: all 0.5s ease-in-out; /* ✅ زمن أطول وسلاسة أكبر */
+
+    
+}
+
+
+/* responsive nav */
+@media (max-width: 880px) {
+    .navbar-logo{
+        z-index: 9999;
+    }
+    .navbar{
+backdrop-filter: none;
+    }
+    .navbar-container .navbar-menu{
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.7rem !important;
+        position: absolute;
+        height: 100vh;
+        width: 250px;
+        top: 0;
+        right: 0;
+        padding: 5rem 1.5rem;
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+    }
+    .navbar-container .navbar-menu.active{
+        display: flex;
+    }
+    .navbar-toggle{
+        display: block;
+        z-index: 999;
+    }
+    .navbar-toggle.active .bar:nth-child(2){
+        opacity:0 ;
+    }
+        .navbar-toggle.active .bar:nth-child(1){
+            transform: translateY(8px) rotate(45deg);
+            -webkit-transform: translateY(8px) rotate(45deg);
+            -moz-transform: translateY(8px) rotate(45deg);
+            -ms-transform: translateY(8px) rotate(45deg);
+            -o-transform: translateY(8px) rotate(45deg);
+}
+    .navbar-toggle.active .bar:nth-child(3){
+            transform: translateY(-8px) rotate(-45deg);
+            -webkit-transform: translateY(-8px) rotate(-45deg);
+            -moz-transform: translateY(-8px) rotate(-45deg);
+            -ms-transform: translateY(-8px) rotate(-45deg);
+            -o-transform: translateY(-8px) rotate(-45deg);
+}
+
+}
+
+@media (max-width: 480px) {
+    .navbar-container{
+        padding: 0 1rem;
+    }
+.navbar-logo img.logo-img {
+        height: 35px;       /* يقلل الحجم على الموبايل */
+    }
+.navbar-logo{
+font-size: 1.2rem;
+
+}
+.navbar-container .navbar-menu li a{
+    font-size: 1.2rem;
+    padding: 3px 15px;
+}
+
+}
+
+/* responsive nav-finish */
+
+
+
+/* nav-finish */
+</style>
+</head>
+<body>
+<!-- nav -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo"><img src="img/kaq.jpg" alt="logo" class="logo-img"></a>
+        <button class="navbar-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="./index.html">الصفحه الرئيسية</a></li>
+            <li><a href="./episodes/episodes.html">الحلقات</a></li>
+            <li><a href="./peapule.html">البطاقات التعريفيه</a></li>
+            <li><a href="./about.html">عنَّا</a></li>
+            
+        </ul>
+    </div>
+</nav>
+<!-- nav-finish -->
+<section class="hero" aria-label="هيدر شعري — خير القرون">
+  <div class="subtitle" role="note">
+    
+    <div class="title-tag" style="margin: auto;">هُـدْرٌ شِـعْرِي</div>
+  </div>
+ <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"></div>
+  <div class="poem-grid" id="poemGrid" aria-live="polite">
+    <div class="couplet" data-index="0">
+      <div class="gold-bar" aria-hidden="true"></div>
+      <div class="line">أكرم بأتباع النبي جميعهم</div>
+      
+    </div>
+
+    <div class="couplet" data-index="0">
+      <div class="line">أكرم بآل البيت والأصحاب</div>
+    </div>
+
+    <div class="couplet" data-index="2">
+      <div class="gold-bar" aria-hidden="true"></div>
+      <div class="line">خير القرون هم وليس كمثلهم</div>
+      </div>
+
+    <div class="couplet" data-index="2">
+      <div class="line">عظماء بعد الرسل في الأحقاب</div>
+    </div>
+
+
+    <div class="couplet" data-index="4">
+              <div class="gold-bar" aria-hidden="true"></div>
+      <div class="line">رحماء بينهم ولكن في الوغى</div>
+    </div>
+
+    <div class="couplet" data-index="4">
+      <div class="line">أسد على الباغي كأسد الغاب</div>
+    </div>
+
+    <div class="couplet" data-index="6">
+      <div class="gold-bar" aria-hidden="true"></div>
+      <div class="line">نصروا النبي وبايعوه وجاهدوا</div>
+    </div>
+
+    <div class="couplet" data-index="6">
+      <div class="line">مستبسلين بأنفس وحراب</div>
+    </div>
+
+    <div class="couplet" data-index="8">
+      <div class="gold-bar" aria-hidden="true"></div>
+      <div class="line">أكرم بمن جمعوا المآثر كلها</div>
+    </div>
+
+    <div class="couplet" data-index="8">
+      <div class="line">أكرم بآل البيت والأصحاب</div>
+    </div>
+
+  </div>
+
+  <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"></div>
+</section>
+
+<section class="image-gallery-section" aria-label="معرض صور الصحابة">
+    <div class="gallery-title-wrapper">
+      <h2 class="gallery-title">معرض الصحابة وال الكرام</h2>
+      <p class="gallery-subtitle">مجموعة كروت  تعريفه لشخصيات الصحابة وال البيت (رضي الله عنهم)</p>
+    </div>
+    <div class="image-grid" id="imageGalleryGrid">
+      <p class="col-span-full text-center text-[#5b5046] p-4" id="galleryLoading">جارِ تحميل معرض الصور...</p>
+    </div>
+</section>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+    <div class="lightbox-content">
+        <img src="" alt="صورة مكبرة" id="lightboxImage">
+        <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">&times;</button>
+    </div>
+</div>
+
+
+<script>
+  const navbarToggle = document.querySelector('.navbar-toggle');
+const navbarMenu = document.querySelector('.navbar-menu');
+
+
+navbarToggle.addEventListener('click',() => {
+    navbarToggle.classList.toggle('active');
+    navbarMenu.classList.toggle('active');
+
+
+});
+document.addEventListener('DOMContentLoaded', function(){
+
+  // ===============================================
+  // 1. منطق ظهور الأبيات الشعرية المتتابع
+  // ===============================================
+  const couplets = document.querySelectorAll('.couplet');
+  const poemObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        // تأخير بسيط ومتزايد لظهور الأبيات
+        const delay = 100 + (parseInt(el.dataset.index || 0, 10) * 1150);
+        setTimeout(() => el.classList.add('is-visible'), delay);
+        poemObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  couplets.forEach(c => poemObserver.observe(c));
+
+  // ===============================================
+  // 2. توليد وتهيئة معرض الصور
+  // ===============================================
+  const galleryGrid = document.getElementById('imageGalleryGrid');
+  const lightboxOverlay = document.getElementById('lightboxOverlay');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function initializeGallery() {
+    if (!galleryGrid) return;
+
+    const loadingIndicator = document.getElementById('galleryLoading');
+    if(loadingIndicator) loadingIndicator.remove(); // إزالة مؤشر التحميل
+
+    const totalImages = 47;
+    let htmlContent = '';
+
+    for (let i = 1; i <= totalImages; i++) {
+      // بناء مسار الصورة حسب الطلب: ./img/sahaba/sahabi[رقم].jpg
+      const filePath = `./img/sahaba/sahabi${i}.jpg`;
+      const labelText = `اضغط `; 
+
+      htmlContent += `
+        <div class="image-card" data-index="${i-1}">
+          <img 
+            src="${filePath}" 
+            alt="${labelText}"
+            title="${labelText}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x400/b3884d/ffffff?text=${i}';"
+          >
+          <div class="image-label">${labelText}</div>
+        </div>
+      `;
+    }
+    galleryGrid.innerHTML = htmlContent;
+    
+    // بعد بناء المعرض، قم بتفعيل تأثيرات التمرير والضغط
+    setupGalleryInteractions();
+  }
+
+  // ===============================================
+  // 3. تفعيل تأثير التمرير والضغط على الصور
+  // ===============================================
+  function setupGalleryInteractions() {
+    // تفعيل تأثير الظهور عند التمرير للصور
+    const imageCards = document.querySelectorAll('.image-card');
+    const galleryObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const card = entry.target;
+                const delay = (parseInt(card.dataset.index || 0) % 5) * 100; // تأخير متدرج لكل صف
+                setTimeout(() => {
+                    card.classList.add('is-visible');
+                }, delay);
+                galleryObserver.unobserve(card);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    imageCards.forEach(card => galleryObserver.observe(card));
+
+    // تفعيل فتح النافذة المنبثقة عند الضغط
+    galleryGrid.addEventListener('click', function(e) {
+        const card = e.target.closest('.image-card');
+        if (card) {
+            const img = card.querySelector('img');
+            if (img) {
+                lightboxImage.src = img.src;
+                lightboxOverlay.classList.add('is-open');
+            }
+        }
+    });
+  }
+  
+  // ===============================================
+  // 4. منطق إغلاق النافذة المنبثقة (Lightbox)
+  // ===============================================
+  function closeLightbox() {
+    lightboxOverlay.classList.remove('is-open');
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxOverlay.addEventListener('click', function(e) {
+    // أغلق فقط إذا تم الضغط على الخلفية نفسها وليس على الصورة
+    if (e.target === lightboxOverlay) {
+      closeLightbox();
+    }
+  });
+  
+  // إغلاق النافذة عند الضغط على مفتاح الـ Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightboxOverlay.classList.contains('is-open')) {
+        closeLightbox();
+    }
+  });
+
+
+  // ===============================================
+  // 5. ابدأ كل شيء
+  // ===============================================
+  initializeGallery();
+});
+</script>
+
+</body>
+</html>
